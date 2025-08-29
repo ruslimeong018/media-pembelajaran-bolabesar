@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Bola Besar - Kelas 12 SMA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a2a6c, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .balls-container {
+            position: absolute;
+            bottom: -30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .ball {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, white, #ccc);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .ball.soccer {
+            background: radial-gradient(circle at 30% 30%, white, #777);
+        }
+        
+        .ball.basketball {
+            background: radial-gradient(circle at 30% 30%, #ff8c00, #8B4513);
+            position: relative;
+        }
+        
+        .ball.basketball::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: black;
+            transform: translateY(-50%);
+        }
+        
+        .ball.basketball::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: black;
+            transform: translateX(-50%);
+        }
+        
+        .ball.volleyball {
+            background: radial-gradient(circle at 30% 30%, white, #1a73e8);
+        }
+        
+        .nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(to right, #1a2a6c, #2a5298);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(26, 42, 108, 0.05);
+            color: #1a2a6c;
+        }
+        
+        .nav-btn.active {
+            color: #1a2a6c;
+        }
+        
+        .nav-btn.active::before {
+            width: 80%;
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .sport-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sport-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .sport-img::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        }
+        
+        .sport-title {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+        
+        .sport-content {
+            padding: 20px;
+        }
+        
+        .sport-content h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .sport-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .read-more {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #1a2a6c;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background: #2a5298;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #1a2a6c;
+        }
+        
+        .option.selected {
+            background: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .score {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .game-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .game-title {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .game-content {
+            padding: 20px;
+        }
+        
+        .game-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .play-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #1a2a6c;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .play-btn:hover {
+            background: #2a5298;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #555;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .result-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .result-content h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .result-content p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .close-btn {
+            padding: 10px 25px;
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Media Pembelajaran Bola Besar</h1>
+            <p>Kelas 12 SMA - Materi Penjaskes</p>
+            <div class="balls-container">
+                <div class="ball soccer"></div>
+                <div class="ball basketball"></div>
+                <div class="ball volleyball"></div>
+            </div>
+        </header>
+        
+        <div class="nav">
+            <button class="nav-btn active" data-target="materi">Materi Pembelajaran</button>
+            <button class="nav-btn" data-target="kuis">Kuis Interaktif</button>
+            <button class="nav-btn" data-target="game">Game Online</button>
+        </div>
+        
+        <div class="content">
+            <!-- Materi Pembelajaran -->
+            <div id="materi" class="content-section active">
+                <h2>Materi Pembelajaran Bola Besar</h2>
+                
+                <div class="sports-grid">
+                    <div class="sport-card">
+                        <div class="sport-img" style="background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="sport-title">Sepak Bola</div>
+                        </div>
+                        <div class="sport-content">
+                            <h3>Sepak Bola</h3>
+                            <p>Sepak bola adalah permainan beregu yang dimainkan oleh dua tim, masing-masing terdiri dari 11 pemain. Tujuannya adalah memasukkan bola ke gawang lawan.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                    
+                    <div class="sport-card">
+                        <div class="sport-img" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="sport-title">Bola Basket</div>
+                        </div>
+                        <div class="sport-content">
+                            <h3>Bola Basket</h3>
+                            <p>Bola basket dimainkan oleh dua tim berisi 5 pemain masing-masing. Tujuannya adalah mencetak poin dengan memasukkan bola ke ring lawan.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                    
+                    <div class="sport-card">
+                        <div class="sport-img" style="background-image: url('https://images.unsplash.com/photo-1587280501630-35eb66f5230c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="sport-title">Bola Voli</div>
+                        </div>
+                        <div class="sport-content">
+                            <h3>Bola Voli</h3>
+                            <p>Bola voli dimainkan oleh dua tim berisi 6 pemain masing-masing. Tujuannya adalah memantulkan bola di lapangan lawan.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kuis Interaktif -->
+            <div id="kuis" class="content-section">
+                <h2>Kuis Interaktif Bola Besar</h2>
+                
+                <div class="quiz-container">
+                    <div class="question" id="question">Berapa jumlah pemain dalam satu tim sepak bola?</div>
+                    <div class="options" id="options">
+                        <div class="option" data-value="0">9</div>
+                        <div class="option" data-value="1">10</div>
+                        <div class="option" data-value="2">11</div>
+                        <div class="option" data-value="3">12</div>
+                    </div>
+                    <div class="controls">
+                        <button class="btn" id="prev-btn" disabled>Sebelumnya</button>
+                        <span class="score">Pertanyaan: <span id="current">1</span>/<span id="total">5</span></span>
+                        <button class="btn" id="next-btn">Selanjutnya</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Online -->
+            <div id="game" class="content-section">
+                <h2>Game Online Bola Besar</h2>
+                
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="game-title">Game Sepak Bola</div>
+                        </div>
+                        <div class="game-content">
+                            <p>Uji keterampilan sepak bola Anda dengan game interaktif ini. Cetak gol sebanyak-banyaknya!</p>
+                            <a href="#" class="play-btn">Main Sekarang</a>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="game-title">Game Bola Basket</div>
+                        </div>
+                        <div class="game-content">
+                            <p>Lakukan slam dunk dan raih poin tertinggi dalam game bola basket seru ini.</p>
+                            <a href="#" class="play-btn">Main Sekarang</a>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1587280501630-35eb66f5230c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                            <div class="game-title">Game Bola Voli</div>
+                        </div>
+                        <div class="game-content">
+                            <p>Latih kemampuan smash dan block Anda dengan game bola voli pantai.</p>
+                            <a href="#" class="play-btn">Main Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Media Pembelajaran Interaktif Bola Besar - Kelas 12 SMA</p>
+        </footer>
+    </div>
+    
+    <!-- Modal Hasil Kuis -->
+    <div class="result-modal" id="result-modal">
+        <div class="result-content">
+            <h3>Hasil Kuis</h3>
+            <p>Skor Anda: <span id="final-score">0</span> dari <span id="total-questions">5</span></p>
+            <button class="close-btn" id="close-modal">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Data kuis
+        const questions = [
+            {
+                question: "Berapa jumlah pemain dalam satu tim sepak bola?",
+                options: ["9", "10", "11", "12"],
+                answer: 2
+            },
+            {
+                question: "Tinggi ring basket dari lantai adalah...",
+                options: ["2.85 meter", "3.05 meter", "3.15 meter", "3.25 meter"],
+                answer: 1
+            },
+            {
+                question: "Dalam permainan bola voli, berapa sentuhan maksimal per tim?",
+                options: ["2", "3", "4", "5"],
+                answer: 1
+            },
+            {
+                question: "Pelanggaran membawa bola tanpa memantulkan dalam basket disebut...",
+                options: ["Traveling", "Double dribble", "Foul", "Offside"],
+                answer: 0
+            },
+            {
+                question: "Teknik menyundul bola dalam sepak bola disebut...",
+                options: ["Dribbling", "Heading", "Shooting", "Tackling"],
+                answer: 1
+            }
+        ];
+        
+        // Variabel state kuis
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        
+        // Elemen DOM
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const currentElement = document.getElementById('current');
+        const totalElement = document.getElementById('total');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resultModal = document.getElementById('result-modal');
+        const finalScoreElement = document.getElementById('final-score');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const closeModalBtn = document.getElementById('close-modal');
+        
+        // Inisialisasi
+        totalElement.textContent = questions.length;
+        currentElement.textContent = currentQuestion + 1;
+        loadQuestion();
+        
+        // Navigasi tab
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-target');
+                
+                // Update active button
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update active section
+                contentSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Fungsi memuat pertanyaan
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            questionElement.textContent = question.question;
+            
+            // Kosongkan opsi
+            optionsElement.innerHTML = '';
+            
+            // Tambahkan opsi
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.setAttribute('data-value', index);
+                optionElement.textContent = option;
+                
+                optionElement.addEventListener('click', () => {
+                    // Hapus selected dari semua opsi
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Tambahkan selected ke opsi yang dipilih
+                    optionElement.classList.add('selected');
+                    
+                    // Simpan jawaban user
+                    userAnswers[currentQuestion] = index;
+                });
+                
+                optionsElement.appendChild(optionElement);
+            });
+            
+            // Update tombol navigasi
+            currentElement.textContent = currentQuestion + 1;
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Selesai';
+            } else {
+                nextBtn.textContent = 'Selanjutnya';
+            }
+        }
+        
+        // Tombol sebelumnya
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+        
+        // Tombol selanjutnya
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // Hitung skor
+                score = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer === questions[index].answer) {
+                        score++;
+                    }
+                });
+                
+                // Tampilkan hasil
+                finalScoreElement.textContent = score;
+                totalQuestionsElement.textContent = questions.length;
+                resultModal.style.display = 'flex';
+            }
+        });
+        
+        // Tutup modal
+        closeModalBtn.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+            
+            // Reset kuis
+            currentQuestion = 0;
+            userAnswers.fill(null);
+            loadQuestion();
+        });
+        
+        // Tutup modal jika klik di luar konten
+        resultModal.addEventListener('click', (e) => {
+            if (e.target === resultModal) {
+                resultModal.style.display = 'none';
+                
+                // Reset kuis
+                currentQuestion = 0;
+                userAnswers.fill(null);
+                loadQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
